@@ -8,8 +8,8 @@ export const situs = {
   portofolio: 'https://dittproject.my.id/',
   lokasi: 'Batam, Kepulauan Riau',
   // Format 628xxxxxxxxxx untuk tautan wa.me. Kalau dikosongkan, formulir kembali memakai email.
-  whatsapp: '62884235283',
-  whatsappTampil: '0884-235-283',
+  whatsapp: '628884235283',
+  whatsappTampil: '0888-4235-283',
 };
 
 export const adaWhatsapp = situs.whatsapp !== '';
