@@ -21,5 +21,6 @@ Dibaca sebagai: company profile software house untuk pemilik usaha dan instansi 
 | Tirai pembuka | Masuk website seperti masuk restoran sushi: logo tergambar, lalu noren terbuka. Kurang dari 3 detik, sekali per kunjungan, bisa dilewati, dan tidak muncul untuk pengguna yang mematikan gerak |
 | Proyek digeser ke samping di HP | Lima panel penuh membuat halaman HP terlalu panjang. Kartu berikutnya mengintip supaya terlihat bisa digeser |
 | Logo klien abu-abu di atas footer | Permintaan pemilik: bukti kerja sama tampil tenang, dibatasi gelombang yang sama dengan pita cara kerja, tanpa ilustrasi dan animasi. Hanya logo asli, tidak ada logo karangan |
+| Dua bahasa, Inggris lebih dulu | Permintaan pemilik. Bahasa Indonesia punya alamat sendiri, `/id`, supaya tetap ditemukan di Google. Pilihan pengunjung diingat |
 
 Kontak dan lokasi ada di `lib/situs.ts`. Logo ada di `komponen/Logo.tsx`, bentuk logo dan rel di `lib/delapan.ts`, ikon tab di `app/icon.svg`.

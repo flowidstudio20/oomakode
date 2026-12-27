@@ -10,7 +10,7 @@ Butuh Node.js 24.
 2. Salin `.env.example` menjadi `.env.local`, lalu isi `OPENROUTER_API_KEY`.
 3. `npm run dev`, lalu buka http://localhost:3000
 
-Teks, layanan, proyek, dan kontak diubah di `lib/situs.ts`.
+Semua teks ada di `lib/teks.ts`, dalam bahasa Inggris (`en`, alamat `/`) dan Indonesia (`id`, alamat `/id`). Kontak dan tautan proyek ada di `lib/situs.ts`.
 
 ## Memasang di Vercel
 

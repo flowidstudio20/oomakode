@@ -1,4 +1,5 @@
 import { sampingan } from '@/lib/situs';
+import { teks, type Bahasa } from '@/lib/teks';
 
 function Gambar({ id }: { id: string }) {
   return (
@@ -36,16 +37,17 @@ function Gambar({ id }: { id: string }) {
   );
 }
 
-export function Sampingan() {
+export function Sampingan({ bahasa }: { bahasa: Bahasa }) {
+  const t = teks[bahasa];
   return (
     <div className="sampingan">
-      <h3>Proyek lainnya</h3>
+      <h3>{t.judulSampingan}</h3>
       <ul>
         {sampingan.map((s) => (
           <li key={s.id}>
             <a href={s.tautan} target="_blank" rel="noopener">
               <span className="piring-besar"><Gambar id={s.id} /></span>
-              <span className="sampingan-teks"><strong>{s.nama}</strong>{s.isi}<span className="sr"> (tab baru)</span></span>
+              <span className="sampingan-teks"><strong>{t.sampingan[s.id].nama}</strong>{t.sampingan[s.id].isi}<span className="sr"> {t.tabBaru}</span></span>
             </a>
           </li>
         ))}

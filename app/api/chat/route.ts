@@ -1,5 +1,6 @@
 import { bolehKirim } from '@/lib/batas';
 import { petunjukKoki } from '@/lib/koki';
+import type { Bahasa } from '@/lib/teks';
 
 export const maxDuration = 60;
 
@@ -15,6 +16,10 @@ function daftarModel() {
   const gratis = (teks: string) => teks.split(',').map((m) => m.trim()).filter((m) => m.endsWith(':free') || m === 'openrouter/free').slice(0, 3);
   const pilihan = gratis(process.env.OPENROUTER_MODELS ?? '');
   return pilihan.length ? pilihan : gratis(MODEL_BAWAAN);
+}
+
+function bacaBahasa(teks: string): Bahasa {
+  return (JSON.parse(teks) as { bahasa?: unknown }).bahasa === 'en' ? 'en' : 'id';
 }
 
 function bacaPesan(teks: string): Pesan[] | null {
@@ -58,7 +63,7 @@ export async function POST(req: Request) {
   // Model gratis kadang penuh atau menjawab kosong, jadi dicoba sekali lagi sebelum menyerah.
   for (let coba = 0; coba < 2 && !batasWaktu.aborted; coba++) {
     try {
-      const hulu = await tanya(kunci, pesan, batasWaktu);
+      const hulu = await tanya(kunci, pesan, bacaBahasa(teks), batasWaktu);
       if (!hulu.ok || !hulu.body) {
         status = hulu.status;
         console.error('chat: OpenRouter menolak', status, (await hulu.text()).slice(0, 300));
@@ -78,13 +83,13 @@ export async function POST(req: Request) {
   return status === 429 ? gagal('penuh', 429) : gagal('gangguan', 502);
 }
 
-function tanya(kunci: string, pesan: Pesan[], signal: AbortSignal) {
+function tanya(kunci: string, pesan: Pesan[], bahasa: Bahasa, signal: AbortSignal) {
   return fetch(`${process.env.OPENROUTER_BASE_URL ?? 'https://openrouter.ai/api/v1'}/chat/completions`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${kunci}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       models: daftarModel(),
-      messages: [{ role: 'system', content: petunjukKoki }, ...pesan],
+      messages: [{ role: 'system', content: petunjukKoki(bahasa) }, ...pesan],
       // Mode berpikir menghabiskan jatah token sampai jawabannya kosong.
       reasoning: { enabled: false },
       max_tokens: 1500,

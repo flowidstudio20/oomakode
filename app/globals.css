@@ -47,10 +47,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .kepala { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem var(--tepi); }
 .merek { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 2rem; text-decoration: none; }
 .kepala nav { display: flex; align-items: center; gap: 2rem; }
-.kepala nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.kepala nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
 .kepala nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.bahasa { display: flex; order: 1; margin-left: 1.5rem; border-radius: 0.75rem; box-shadow: inset 0 0 0 2px var(--nori); overflow: hidden; }
+.bahasa a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.bahasa a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.bahasa a[aria-current] { background: var(--nori); color: var(--nasi); }
+.bahasa a:focus-visible { outline-offset: -5px; }
+.kepala nav { margin-left: auto; }
 .tanya { min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--nori); border-radius: 0.75rem; background: none; font-weight: 600; }
 .tanya:hover { background: var(--nori); color: var(--nasi); }
+/* Tablet: menu tidak muat sebaris dengan tombol asisten, yang tetap tersedia sebagai tombol melayang. */
+@media (min-width: 761px) and (max-width: 960px) { .tanya { display: none; } }
 .tombol-menu { display: none; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--nori); border-radius: 0.75rem; background: none; font-weight: 600; }
 .tombol-menu:hover { background: var(--nori); color: var(--nasi); }
 
@@ -334,6 +342,8 @@ a.piring:hover .nama-piring, a.piring:focus-visible .nama-piring { opacity: 1; }
   .chat-tombol { right: 0.75rem; bottom: 0.75rem; padding: 0.25rem; border-radius: 50%; }
   .chat-tombol span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .chat { right: 0; bottom: 0; width: 100vw; height: min(40rem, 100dvh); border-width: 3px 0 0; border-radius: 1.25rem 1.25rem 0 0; }
+  .bahasa { order: 0; margin-left: auto; margin-right: 0.5rem; }
+  .kepala nav { margin-left: 0; }
   .tombol-menu { display: block; }
   .kepala nav { position: absolute; inset: 100% 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem var(--tepi) 1.5rem; background: var(--salmon); border-bottom: 2px solid var(--nori); }
   .tanya { width: 100%; min-height: 3.25rem; margin-top: 0.75rem; }

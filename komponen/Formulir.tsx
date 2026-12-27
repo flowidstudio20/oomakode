@@ -1,11 +1,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { adaWhatsapp, layanan, situs, tautanPesan } from '@/lib/situs';
+import { adaWhatsapp, situs, tautanPesan } from '@/lib/situs';
+import { teks, type Bahasa } from '@/lib/teks';
 
 type Galat = { nama?: string; cerita?: string };
 
-export function Formulir() {
+export function Formulir({ bahasa }: { bahasa: Bahasa }) {
+  const t = teks[bahasa].formulir;
   const [galat, setGalat] = useState<Galat>({});
   const [pesan, setPesan] = useState('');
   const [salin, setSalin] = useState('');
@@ -17,18 +19,18 @@ export function Formulir() {
     const nama = String(data.get('nama')).trim();
     const cerita = String(data.get('cerita')).trim();
     const baru: Galat = {};
-    if (!nama) baru.nama = 'Isi nama Anda supaya kami tahu harus menyapa siapa.';
-    if (cerita.length < 10) baru.cerita = 'Ceritakan sedikit kebutuhannya, satu kalimat sudah cukup.';
+    if (!nama) baru.nama = t.galatNama;
+    if (cerita.length < 10) baru.cerita = t.galatCerita;
     setGalat(baru);
     if (baru.nama || baru.cerita) {
       setPesan('');
       form.current?.querySelector<HTMLElement>(baru.nama ? '#nama' : '#cerita')?.focus();
       return;
     }
-    const isi = `Halo Oomakode, saya ${nama}.\n\nKebutuhan: ${data.get('jenis')}\n\n${cerita}`;
+    const isi = t.pesan(nama, String(data.get('jenis')), cerita);
     setPesan(isi);
     setSalin('');
-    const url = tautanPesan(isi, `Konsultasi proyek dari ${nama}`);
+    const url = tautanPesan(isi, t.subjek(nama));
     if (adaWhatsapp) window.open(url, '_blank', 'noopener');
     else window.location.href = url;
   }
@@ -36,39 +38,39 @@ export function Formulir() {
   async function salinPesan() {
     try {
       await navigator.clipboard.writeText(pesan);
-      setSalin('Pesan tersalin.');
+      setSalin(t.tersalin);
     } catch {
-      setSalin('Browser menolak menyalin. Blok teks di atas, lalu salin manual.');
+      setSalin(t.gagalSalin);
     }
   }
 
   return (
     <form ref={form} className="formulir" onSubmit={kirim} noValidate>
-      <h3>Bon pesanan</h3>
+      <h3>{t.judul}</h3>
       <div className="isian">
-        <label htmlFor="nama">Nama</label>
+        <label htmlFor="nama">{t.nama}</label>
         <input id="nama" name="nama" autoComplete="name" aria-invalid={!!galat.nama} aria-describedby={galat.nama ? 'galat-nama' : undefined} />
         {galat.nama && <p id="galat-nama" className="galat">{galat.nama}</p>}
       </div>
       <div className="isian">
-        <label htmlFor="jenis">Yang dibutuhkan</label>
+        <label htmlFor="jenis">{t.jenis}</label>
         <select id="jenis" name="jenis">
-          <option>Belum tahu, mau konsultasi dulu</option>
-          {layanan.map((l) => <option key={l.nama}>{l.nama}</option>)}
+          <option>{t.belumTahu}</option>
+          {teks[bahasa].layanan.map((l) => <option key={l.nama}>{l.nama}</option>)}
         </select>
       </div>
       <div className="isian">
-        <label htmlFor="cerita">Ceritanya</label>
+        <label htmlFor="cerita">{t.cerita}</label>
         <textarea id="cerita" name="cerita" rows={4} aria-invalid={!!galat.cerita} aria-describedby={galat.cerita ? 'galat-cerita' : undefined} />
         {galat.cerita && <p id="galat-cerita" className="galat">{galat.cerita}</p>}
       </div>
-      <button type="submit" className="tombol">{adaWhatsapp ? 'Lanjutkan di WhatsApp' : 'Lanjutkan di email'}</button>
+      <button type="submit" className="tombol">{adaWhatsapp ? t.kirimWhatsapp : t.kirimEmail}</button>
       <div role="status">
         {pesan && (
           <div className="hasil-kirim">
-            <p>{adaWhatsapp ? 'WhatsApp' : 'Aplikasi email'} dibuka dengan pesan ini. Tekan kirim di sana. Kalau tidak terbuka, salin pesannya dan kirim ke {adaWhatsapp ? situs.whatsappTampil : situs.email}.</p>
+            <p>{adaWhatsapp ? t.hasil('WhatsApp', situs.whatsappTampil) : t.hasil(t.aplikasiEmail, situs.email)}</p>
             <pre>{pesan}</pre>
-            <button type="button" className="tombol tombol-garis" onClick={salinPesan}>Salin pesan</button>
+            <button type="button" className="tombol tombol-garis" onClick={salinPesan}>{t.salin}</button>
             {salin && <p>{salin}</p>}
           </div>
         )}

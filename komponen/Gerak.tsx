@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useSyncExternalStore, type RefObject } from 'react';
+import { teks, type Bahasa } from '@/lib/teks';
 
 let pilihan: boolean | null = null;
 const pendengar = new Set<() => void>();
@@ -32,7 +33,7 @@ export function useMuncul(ref: RefObject<HTMLElement | null>) {
 }
 
 /** Untuk pengguna keyboard, yang tidak bisa menghentikan gerakan dengan menyentuhnya. Baru terlihat saat mendapat fokus. */
-export function TombolGerak() {
+export function TombolGerak({ bahasa }: { bahasa: Bahasa }) {
   const diam = useDiam();
 
   function ganti() {
@@ -41,5 +42,5 @@ export function TombolGerak() {
     pendengar.forEach((fn) => fn());
   }
 
-  return <button type="button" className="jeda" onClick={ganti}>{diam ? 'Jalankan gerakan' : 'Hentikan gerakan'}</button>;
+  return <button type="button" className="jeda" onClick={ganti}>{diam ? teks[bahasa].gerak.jalan : teks[bahasa].gerak.henti}</button>;
 }

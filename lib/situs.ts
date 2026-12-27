@@ -1,3 +1,5 @@
+import type { Bahasa, IdKarya } from './teks';
+
 export const situs = {
   nama: 'Oomakode',
   url: 'https://oomakode.web.id',
@@ -12,98 +14,41 @@ export const situs = {
 
 export const adaWhatsapp = situs.whatsapp !== '';
 
-export function tautanPesan(pesan: string, subjek = 'Konsultasi proyek') {
+export function tautanPesan(pesan: string, subjek: string) {
   return adaWhatsapp
     ? `https://wa.me/${situs.whatsapp}?text=${encodeURIComponent(pesan)}`
     : `mailto:${situs.email}?subject=${encodeURIComponent(subjek)}&body=${encodeURIComponent(pesan)}`;
 }
 
-export const navigasi = [
-  { href: '#karya', label: 'Karya' },
-  { href: '#layanan', label: 'Layanan' },
-  { href: '#cara-kerja', label: 'Cara kerja' },
-  { href: '#kontak', label: 'Kontak' },
-];
-
-export const piring = [
-  { nama: 'SiBapak Riau', href: '#sibapak', ikon: 'sibapak' },
+export const piring: { id?: IdKarya; ikon?: string; sushi?: string }[] = [
+  { id: 'sibapak', ikon: 'sibapak' },
   { sushi: 'nigiri' },
-  { nama: 'Semengu', href: '#semengu', ikon: 'semengu' },
+  { id: 'semengu', ikon: 'semengu' },
   { sushi: 'maki' },
-  { nama: 'PASIH PERDA', href: '#pasih-perda', ikon: 'pasihperda' },
+  { id: 'pasih-perda', ikon: 'pasihperda' },
   { sushi: 'onigiri' },
-  { nama: 'PrintDrop', href: '#printdrop', ikon: 'printdrop' },
+  { id: 'printdrop', ikon: 'printdrop' },
   { sushi: 'nigiri' },
-  { nama: 'Katalog semen', href: '#katalog', ikon: 'katalog' },
+  { id: 'katalog', ikon: 'katalog' },
 ];
 
 export const karya = [
-  {
-    id: 'sibapak',
-    nama: 'SiBapak Riau',
-    klien: 'Kanwil Kementerian Hukum Riau',
-    kebutuhan: 'Informasi Pos Bantuan Hukum di seluruh provinsi perlu bisa dicari warga dari satu tempat.',
-    solusi: 'Peta interaktif berisi 251 lokasi, data paralegal beserta status keaktifannya, dan aplikasi Android pendamping.',
-    tautan: 'https://sibapak.pocari.id/',
-  },
-  {
-    id: 'semengu',
-    nama: 'Semengu',
-    klien: 'PT Ris Investindo Sarana',
-    kebutuhan: 'Stok, penjualan, dan pengiriman semen dari banyak gudang perlu tercatat dalam satu sistem.',
-    solusi: 'Stok multi-gudang, persetujuan penjualan, surat jalan, pelacakan armada, sampai laporan piutang.',
-    tautan: 'https://gudang-semen.vercel.app/',
-  },
-  {
-    id: 'pasih-perda',
-    nama: 'PASIH PERDA',
-    klien: 'Kanwil Kementerian Hukum Riau',
-    kebutuhan: 'Hasil evaluasi peraturan daerah perlu terbuka untuk publik dan peneliti.',
-    solusi: 'Portal di domain resmi kemenkum.go.id yang menyatukan data regulasi 13 pemerintah daerah.',
-    tautan: 'https://pasihperda.kemenkum.go.id/',
-  },
-  {
-    id: 'printdrop',
-    nama: 'PrintDrop',
-    klien: 'Alfatiha Fotocopy',
-    kebutuhan: 'Kirim dokumen ke tukang fotokopi tanpa bertukar nomor atau flashdisk.',
-    solusi: 'Pelanggan memindai QR code, mengunggah file, lalu pemilik toko mengelola antrean dari satu dashboard.',
-    tautan: 'https://printdrop-taupe.vercel.app/',
-  },
-  {
-    id: 'katalog',
-    nama: 'Katalog semen',
-    klien: 'PT Ris Investindo Sarana',
-    kebutuhan: 'Distributor semen perlu dikenal dan mudah dihubungi calon pembeli.',
-    solusi: 'Company profile dan katalog dengan spesifikasi tiap tipe semen, plus kontak langsung ke bagian penjualan.',
-    tautan: 'https://emo-katalog-semen.vercel.app/',
-  },
-];
-
-export const layanan = [
-  { nama: 'Website', isi: 'Company profile, katalog produk, dan halaman promosi.', cocok: 'Usaha yang belum mudah ditemukan di internet' },
-  { nama: 'Sistem custom', isi: 'Gudang, kasir, antrean, persetujuan, dan laporan.', cocok: 'Tim yang masih mengandalkan buku atau Excel' },
-  { nama: 'Aplikasi mobile', isi: 'Aplikasi Android dengan Flutter atau Kotlin.', cocok: 'Layanan yang dipakai pelanggan di lapangan' },
-  { nama: 'Fitur AI', isi: 'Membaca struk, mengenali objek dari foto, asisten tanya jawab.', cocok: 'Pekerjaan berulang yang memakan waktu' },
-  { nama: 'Perawatan bulanan', isi: 'Perbaikan bug, pembaruan, dan pengecekan server.', cocok: 'Website atau sistem yang sudah berjalan' },
-];
-
-export const langkah = [
-  { nama: 'Cerita', isi: 'Anda jelaskan masalahnya dengan bahasa sehari-hari. Konsultasi ini gratis.' },
-  { nama: 'Rancang', isi: 'Anda menerima proposal tertulis: lingkup, waktu, harga, dan jumlah revisi.' },
-  { nama: 'Bangun', isi: 'Pengerjaan dimulai setelah proposal disetujui. Anda melihat perkembangannya sebelum semuanya selesai.' },
-  { nama: 'Sajikan', isi: 'Sistem dipasang di server dan siap dipakai. Perawatan bulanan bisa dilanjutkan.' },
-];
+  { id: 'sibapak', tautan: 'https://sibapak.pocari.id/' },
+  { id: 'semengu', tautan: 'https://gudang-semen.vercel.app/' },
+  { id: 'pasih-perda', tautan: 'https://pasihperda.kemenkum.go.id/' },
+  { id: 'printdrop', tautan: 'https://printdrop-taupe.vercel.app/' },
+  { id: 'katalog', tautan: 'https://emo-katalog-semen.vercel.app/' },
+] as const;
 
 export const sampingan = [
-  { id: 'flowid', nama: 'FLOW.ID', isi: 'Pencatat keuangan', tautan: 'https://flowid-kohl.vercel.app/' },
-  { id: 'kendaraan', nama: 'Deteksi kendaraan', isi: 'Mengenali kendaraan dengan AI', tautan: 'https://deteksi-kendaraann.vercel.app' },
-  { id: 'simt', nama: 'SIMT', isi: 'Platform pelatihan', tautan: 'https://simt-app.vercel.app/' },
-];
+  { id: 'flowid', tautan: 'https://flowid-kohl.vercel.app/' },
+  { id: 'kendaraan', tautan: 'https://deteksi-kendaraann.vercel.app' },
+  { id: 'simt', tautan: 'https://simt-app.vercel.app/' },
+] as const;
 
 /** Tanpa `logo`, hanya namanya yang ditampilkan. */
-export const pelanggan: { nama: string; logo?: { src: string; lebar: number; tinggi: number } }[] = [
-  { nama: 'Kanwil Kementerian Hukum Riau', logo: { src: '/klien/kemenkum.webp', lebar: 220, tinggi: 240 } },
+export const pelanggan: { nama: string | Record<Bahasa, string>; logo?: { src: string; lebar: number; tinggi: number } }[] = [
+  { nama: { en: 'Ministry of Law, Riau Regional Office', id: 'Kanwil Kementerian Hukum Riau' }, logo: { src: '/klien/kemenkum.webp', lebar: 220, tinggi: 240 } },
   { nama: 'PT Ris Investindo Sarana', logo: { src: '/klien/ris.webp', lebar: 240, tinggi: 240 } },
   // TODO: tambahkan logo Alfatiha Fotocopy ke public/klien kalau berkasnya sudah ada.
   { nama: 'Alfatiha Fotocopy' },

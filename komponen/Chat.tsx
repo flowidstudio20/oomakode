@@ -2,19 +2,11 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { situs, tautanPesan } from '@/lib/situs';
+import { teks, type Bahasa } from '@/lib/teks';
 
 type Pesan = { role: 'user' | 'assistant'; content: string };
 
 export const BUKA_CHAT = 'oomakode:buka-chat';
-
-const CONTOH = ['Saya butuh sistem stok barang', 'Berapa biaya bikin website?', 'Bagaimana cara kerjanya?'];
-
-const GALAT: Record<string, string> = {
-  batas: 'Anda sudah mengirim banyak pesan. Tunggu sebentar, atau lanjutkan lewat WhatsApp.',
-  penuh: 'Jatah chat hari ini sedang penuh. Lanjutkan lewat WhatsApp, pesan Anda sudah kami siapkan.',
-  'belum-aktif': 'Chat belum aktif. Silakan lanjutkan lewat WhatsApp.',
-};
-const GALAT_UMUM = 'Jawabannya gagal dimuat. Coba kirim lagi, atau lanjutkan lewat WhatsApp.';
 
 function Koki() {
   return (
@@ -27,7 +19,8 @@ function Koki() {
   );
 }
 
-export function Chat() {
+export function Chat({ bahasa }: { bahasa: Bahasa }) {
+  const t = teks[bahasa].chat;
   const [buka, setBuka] = useState(false);
   const [pesan, setPesan] = useState<Pesan[]>([]);
   const [tulis, setTulis] = useState('');
@@ -75,8 +68,8 @@ export function Chat() {
     setBuka(false);
   }
 
-  async function kirim(teks: string) {
-    const isi = teks.trim();
+  async function kirim(tulisan: string) {
+    const isi = tulisan.trim();
     if (!isi || sibuk) return;
     const lama: Pesan[] = [...pesan, { role: 'user', content: isi }];
     setPesan(lama);
@@ -88,7 +81,7 @@ export function Chat() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pesan: lama.slice(-11).map((p) => ({ ...p, content: p.content.slice(0, p.role === 'user' ? 600 : 3000) })) }),
+        body: JSON.stringify({ bahasa, pesan: lama.slice(-11).map((p) => ({ ...p, content: p.content.slice(0, p.role === 'user' ? 600 : 3000) })) }),
       });
       if (!res.ok || !res.body) {
         const { kode } = await res.json().catch(() => ({ kode: '' }));
@@ -105,7 +98,7 @@ export function Chat() {
       // Pertanyaan yang gagal dikembalikan ke kolom tulis supaya tidak perlu diketik ulang.
       setPesan(pesan);
       setTulis(isi);
-      setGalat(GALAT[(e as Error).message] ?? GALAT_UMUM);
+      setGalat(t.galat[(e as Error).message] ?? t.galatUmum);
     } finally {
       setSibuk(false);
       isian.current?.focus();
@@ -126,33 +119,33 @@ export function Chat() {
     <>
       {!buka && lewat && (
         <button ref={melayang} type="button" className="chat-tombol" onClick={() => dispatchEvent(new Event(BUKA_CHAT))}>
-          <Koki /><span>Tanya asisten</span>
+          <Koki /><span>{t.tombol}</span>
         </button>
       )}
       {buka && (
-        <section className="chat" role="dialog" aria-label="Chat dengan asisten AI Oomakode" onKeyDown={(e) => { if (e.key === 'Escape') tutup(); }}>
+        <section className="chat" role="dialog" aria-label={t.label} onKeyDown={(e) => { if (e.key === 'Escape') tutup(); }}>
           <header>
             <Koki />
-            <div><h2>Asisten Oomakode</h2><p>Dijawab oleh AI, bisa keliru</p></div>
-            <button type="button" onClick={tutup}>Tutup</button>
+            <div><h2>{t.judul}</h2><p>{t.keterangan}</p></div>
+            <button type="button" onClick={tutup}>{t.tutup}</button>
           </header>
           <div ref={riwayat} className="chat-isi" role="log" aria-live="polite" aria-busy={sibuk} tabIndex={0}>
-            <p className="gelembung">Selamat datang. Apa yang sedang merepotkan usaha atau instansi Anda?</p>
+            <p className="gelembung">{t.sambutan}</p>
             {pesan.length === 0 && !galat && (
-              <div className="chat-contoh">{CONTOH.map((c) => <button key={c} type="button" onClick={() => kirim(c)}>{c}</button>)}</div>
+              <div className="chat-contoh">{t.contoh.map((c) => <button key={c} type="button" onClick={() => kirim(c)}>{c}</button>)}</div>
             )}
             {pesan.map((p, i) => <p key={i} className={p.role === 'user' ? 'gelembung gelembung-tamu' : 'gelembung'}>{p.content}</p>)}
-            {menunggu && <p className="gelembung">Sedang menyiapkan jawaban...</p>}
+            {menunggu && <p className="gelembung">{t.menunggu}</p>}
             {galat && <p className="galat" role="alert">{galat}</p>}
           </div>
           <form onSubmit={(e: FormEvent) => { e.preventDefault(); kirim(tulis); }}>
-            <label htmlFor="chat-tulis" className="sr">Pesan Anda</label>
-            <textarea id="chat-tulis" ref={isian} rows={2} maxLength={600} placeholder="Tulis pesan Anda" value={tulis} onChange={(e) => setTulis(e.target.value)} onKeyDown={tombol} />
-            <button type="submit" disabled={sibuk || !tulis.trim()}>Kirim</button>
+            <label htmlFor="chat-tulis" className="sr">{t.pesanAnda}</label>
+            <textarea id="chat-tulis" ref={isian} rows={2} maxLength={600} placeholder={t.tulis} value={tulis} onChange={(e) => setTulis(e.target.value)} onKeyDown={tombol} />
+            <button type="submit" disabled={sibuk || !tulis.trim()}>{t.kirim}</button>
           </form>
           <footer>
-            <a href={tautanPesan(cerita ? `Halo Oomakode, saya lanjut dari chat website.\n\n${cerita}` : 'Halo Oomakode, saya mau konsultasi.')} target="_blank" rel="noopener">Lanjut ke WhatsApp {situs.whatsappTampil}</a>
-            <p>Pesan diproses layanan AI pihak ketiga. Jangan tulis data rahasia.</p>
+            <a href={tautanPesan(cerita ? `${t.lanjutan}\n\n${cerita}` : teks[bahasa].sapaanWhatsapp, teks[bahasa].sapaanWhatsapp)} target="_blank" rel="noopener">{t.lanjut} {situs.whatsappTampil}</a>
+            <p>{t.privasi}</p>
           </footer>
         </section>
       )}

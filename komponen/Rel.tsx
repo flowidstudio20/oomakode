@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { JALUR, KOTAK, LEBAR, PANJANG, SILANG, titik } from '@/lib/delapan';
 import { piring } from '@/lib/situs';
+import { teks, type Bahasa } from '@/lib/teks';
 import { TombolGerak, useDiam } from './Gerak';
 import { Sushi } from './Sushi';
 
@@ -19,7 +20,7 @@ function letak(s: number) {
   };
 }
 
-export function Rel() {
+export function Rel({ bahasa }: { bahasa: Bahasa }) {
   const diam = useDiam();
   const wadah = useRef<HTMLDivElement>(null);
   const jalanRef = useRef(true);
@@ -76,11 +77,11 @@ export function Rel() {
           <path d="M476 326.3L724 153.7" className="lintasan" />
           <path d="M476 326.3L724 153.7" className="alur" />
         </svg>
-        {piring.map((p, i) => p.ikon ? (
-          <a key={i} href={p.href} className="piring" style={letak(i * JARAK)}
+        {piring.map((p, i) => p.id && p.ikon ? (
+          <a key={i} href={`#${p.id}`} className="piring" style={letak(i * JARAK)}
             onFocus={(e) => { tahan.current = e.currentTarget.matches(':focus-visible'); }} onBlur={() => { tahan.current = false; }}>
             <span className="isi-piring"><Sushi jenis={p.ikon} /></span>
-            <span className="nama-piring">{p.nama}</span>
+            <span className="nama-piring">{teks[bahasa].karya[p.id].nama}</span>
           </a>
         ) : (
           <span key={i} className="piring" style={letak(i * JARAK)} aria-hidden="true">
@@ -88,7 +89,7 @@ export function Rel() {
           </span>
         ))}
       </div>
-      <TombolGerak />
+      <TombolGerak bahasa={bahasa} />
     </div>
   );
 }
