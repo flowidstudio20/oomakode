@@ -1,0 +1,21 @@
+const NORI = '#10281f';
+const DAUN = '#2c6a4f';
+const SALMON = '#ff6a48';
+const TELUR = '#ffc43d';
+
+/** Lambang layanan dan langkah kerja, digambar segaya dengan piring di rel. */
+export function IkonMenu({ jenis }: { jenis: string }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      {jenis === 'Website' && (<g><rect x="16" y="24" width="68" height="52" rx="8" fill={DAUN} /><path d="M21 37h58v29q0 5-5 5H26q-5 0-5-5z" fill="#fff" /><circle cx="25" cy="30" r="3" fill="#fff" /><circle cx="34" cy="30" r="3" fill={TELUR} /><path d="M27 43h22v22H27z" fill={TELUR} /><path d="M55 46h18M55 54h12" stroke="#cdbfa4" strokeWidth="4" strokeLinecap="round" /><path d="M58 57l24 9-10 4-4 11z" fill={SALMON} stroke="#fff" strokeWidth="3" strokeLinejoin="round" /></g>)}
+      {jenis === 'Sistem custom' && (<g><rect x="24" y="20" width="52" height="62" rx="7" fill={SALMON} /><path d="M30 28h40v48H30z" fill="#fff" /><rect x="38" y="15" width="24" height="12" rx="4" fill={NORI} /><path d="M36 66V54M46 66V44M56 66V50" stroke={DAUN} strokeWidth="7" /><path d="M36 36h28" stroke="#cdbfa4" strokeWidth="4" strokeLinecap="round" /><circle cx="70" cy="70" r="13" fill={TELUR} /><path d="M64 70l5 5 8-9" stroke={NORI} strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>)}
+      {jenis === 'Aplikasi mobile' && (<g transform="rotate(8 50 50)"><rect x="35" y="15" width="38" height="68" rx="9" fill="#06110c" /><rect x="30" y="17" width="38" height="68" rx="9" fill={DAUN} /><rect x="34" y="22" width="30" height="58" rx="5" fill="#fff" /><path d="M34 27q0-5 5-5h20q5 0 5 5v13H34z" fill={TELUR} /><path d="M40 49h18M40 57h12" stroke="#cdbfa4" strokeWidth="4" strokeLinecap="round" /><rect x="40" y="65" width="18" height="9" rx="3" fill={SALMON} /></g>)}
+      {jenis === 'Fitur AI' && (<g><path d="M34 26h32v48l-5-4-5 4-6-4-6 4-5-4-5 4z" fill="#fff" stroke="#cdbfa4" strokeWidth="2" /><path d="M41 36h18M41 45h18M41 54h10" stroke={DAUN} strokeWidth="4" strokeLinecap="round" /><path d="M20 33V20h13M67 20h13v13M80 67v13H67M33 80H20V67" stroke={NORI} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M22 61h56" stroke={SALMON} strokeWidth="5" strokeLinecap="round" /></g>)}
+      {jenis === 'Perawatan bulanan' && (<g><path d="M20 46h60v30q0 6-6 6H26q-6 0-6-6z" fill={SALMON} /><path d="M66 46h14v30q0 6-6 6h-8z" fill="#d13f20" /><path d="M16 38h68v13H16z" fill={NORI} /><path d="M39 38v-8q0-6 6-6h10q6 0 6 6v8" stroke={NORI} strokeWidth="6" fill="none" /><rect x="43" y="45" width="14" height="13" rx="3" fill={TELUR} /></g>)}
+      {jenis === 'Cerita' && (<g><path d="M16 30q0-9 9-9h36q9 0 9 9v17q0 9-9 9H38L25 67v-11q-9 0-9-9z" fill={DAUN} /><path d="M28 33h30M28 43h18" stroke="#fff" strokeWidth="5" strokeLinecap="round" /><path d="M46 60h30q8 0 8-8v-8q0-2-1-3 5 2 5 8v13q0 8-8 8v11L68 73H54q-8 0-8-8z" fill={SALMON} /></g>)}
+      {jenis === 'Rancang' && (<g><rect x="20" y="20" width="50" height="60" rx="5" fill="#fff" stroke={NORI} strokeWidth="4" /><path d="M28 30h34v17H28z" fill={TELUR} /><path d="M28 56h15v14H28zM48 56h14v14H48z" fill="#e4e1d2" /><path d="M56 68l24-34 9 6-24 34-11 5z" fill={SALMON} /><path d="M80 34l4-6 9 6-4 6z" fill={NORI} /><path d="M56 68l9 6-11 5z" fill="#fff0c2" /></g>)}
+      {jenis === 'Bangun' && (<g><rect x="22" y="58" width="56" height="25" rx="12" fill="#fff" stroke={NORI} strokeWidth="4" /><path d="M18 34q0-14 14-14h36q14 0 14 14t-14 10H32q-14 4-14-10z" fill={SALMON} stroke={NORI} strokeWidth="4" /><path d="M35 23l-5 17M51 23l-5 17M67 23l-5 17" stroke="#fff" strokeWidth="4" /><path d="M36 48v5M50 48v5M64 48v5" stroke={DAUN} strokeWidth="4" strokeLinecap="round" /></g>)}
+      {jenis === 'Sajikan' && (<g><path d="M10 72h80q-4 12-18 12H28q-14 0-18-12z" fill={DAUN} /><rect x="24" y="48" width="52" height="23" rx="11" fill="#fff" stroke={NORI} strokeWidth="4" /><path d="M18 47q0-16 15-16h34q15 0 15 16t-15 9H33q-15 7-15-9z" fill={SALMON} stroke={NORI} strokeWidth="4" /><path d="M36 34l-5 19M67 34l-5 19" stroke="#fff" strokeWidth="4" /><path d="M44 30h12v41H44z" fill={NORI} /><path d="M34 23q-4-5 0-10M50 21q-4-5 0-10M66 23q-4-5 0-10" stroke="#cdbfa4" strokeWidth="4" fill="none" strokeLinecap="round" /></g>)}
+    </svg>
+  );
+}
