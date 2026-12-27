@@ -6,7 +6,7 @@ import './globals.css';
 const judul = Gabarito({ subsets: ['latin'], variable: '--font-judul' });
 const teks = Albert_Sans({ subsets: ['latin'], variable: '--font-teks' });
 
-const judulHalaman = 'Software House Batam: Website, Sistem, Aplikasi | Oomakode';
+const judulHalaman = 'Oomakode | Software House Batam: Website, Sistem, Aplikasi';
 const deskripsi = 'Software house di Batam untuk website, sistem custom, aplikasi mobile, dan fitur AI. Ceritakan kebutuhannya, Oomakode yang membangun.';
 
 export const metadata: Metadata = {

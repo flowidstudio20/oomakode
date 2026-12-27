@@ -130,6 +130,7 @@ export default function Beranda() {
         <ul>
           <li><a href={chat} target="_blank" rel="noopener">WhatsApp {situs.whatsappTampil}<span className="sr"> (tab baru)</span></a></li>
           <li><a href={`mailto:${situs.email}`}>{situs.email}</a></li>
+          <li><a href={situs.instagram} target="_blank" rel="noopener">Instagram @oomakode.id<span className="sr"> (tab baru)</span></a></li>
           <li><a href="#atas">Kembali ke atas</a></li>
         </ul>
       </footer>

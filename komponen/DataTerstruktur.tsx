@@ -14,6 +14,8 @@ const data = {
       url: `${situs.url}/`,
       description: `Software house di ${situs.lokasi}`,
       image: `${situs.url}/opengraph-image`,
+      logo: `${situs.url}/icon1.png`,
+      sameAs: [situs.instagram],
       email: situs.email,
       telephone: `+${situs.whatsapp}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Batam', addressRegion: 'Kepulauan Riau', addressCountry: 'ID' },

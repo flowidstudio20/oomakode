@@ -2,6 +2,7 @@ export const situs = {
   nama: 'Oomakode',
   url: 'https://oomakode.web.id',
   email: 'halo@oomakode.web.id',
+  instagram: 'https://www.instagram.com/oomakode.id/',
   portofolio: 'https://dittproject.my.id/',
   lokasi: 'Batam, Kepulauan Riau',
   // Format 628xxxxxxxxxx untuk tautan wa.me. Kalau dikosongkan, formulir kembali memakai email.
