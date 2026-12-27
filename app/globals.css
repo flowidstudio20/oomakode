@@ -37,7 +37,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tautan:hover, .langsung a:hover, .kontak-teks a:hover, .kaki a:hover { text-decoration-thickness: 4px; }
 
 .logo { display: inline-flex; align-items: baseline; white-space: nowrap; line-height: 1; }
-.logo svg { display: block; width: 1.3em; height: auto; margin-right: 0.035em; transform: translateY(0.012em); }
+.logo svg { display: block; width: 1.3em; height: auto; margin-right: 0.035em; transform: translateY(0.045em); }
 
 /* Tirai pembuka */
 .tirai { display: none; }

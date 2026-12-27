@@ -1,4 +1,9 @@
-// Angka 8 tidur: dua lingkaran (r 200) yang dihubungkan dua garis bersilang di (600, 240).
+// Logo: 8 tidur dengan lingkaran besar (r 235) lalu kecil (r 140), berpusat di y 0. Kotaknya sudah termasuk tebal garis.
+export const LOGO = 'M646.3 0L811.3 -114.9A140 140 0 1 1 811.3 114.9L369.3 -192.9A235 235 0 1 0 369.3 192.9Z';
+export const KOTAK_LOGO = '-73 -308 1177.25 616';
+export const TEBAL_LOGO = 146;
+
+// Rel sushi: dua lingkaran sama besar (r 200) yang dihubungkan dua garis bersilang di (600, 240).
 export const JALUR = 'M600 240L835.7 75.9A200 200 0 1 1 835.7 404.1L364.3 75.9A200 200 0 1 0 364.3 404.1Z';
 export const KOTAK = '-15 -25 1230 530';
 export const LEBAR = 1230;

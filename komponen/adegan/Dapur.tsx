@@ -1,8 +1,8 @@
-import { JALUR } from '@/lib/delapan';
+import { LOGO } from '@/lib/delapan';
 import { Balok, Lapis, Papan } from './Bentuk';
 
 function Lambang({ x, y, s, warna }: { x: number; y: number; s: number; warna: string }) {
-  return <path d={JALUR} transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={warna} strokeWidth="130" />;
+  return <path d={LOGO} transform={`translate(${x} ${y}) scale(${s}) translate(84 240)`} fill="none" stroke={warna} strokeWidth="130" />;
 }
 
 function Piring({ x, y, rx = 100 }: { x: number; y: number; rx?: number }) {

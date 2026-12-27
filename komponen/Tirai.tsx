@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, type CSSProperties } from 'react';
-import { JALUR } from '@/lib/delapan';
+import { KOTAK_LOGO, LOGO, TEBAL_LOGO } from '@/lib/delapan';
 
 const GERAK = { dur: '1.15s', fill: 'freeze', calcMode: 'spline', keyTimes: '0;1', keySplines: '0.45 0 0.3 1' } as const;
 
@@ -24,13 +24,13 @@ export function Tirai() {
     <div className="tirai" aria-hidden="true">
       {[0, 1, 2, 3].map((i) => <span key={i} className="kain" style={{ '--k': i } as CSSProperties} />)}
       <div className="tirai-logo logo">
-        <svg viewBox="-28 -38 1256 556">
-          <path d={JALUR} fill="none" stroke="#1d4536" strokeWidth="156" />
-          <path d={JALUR} fill="none" stroke="#ff6a48" strokeWidth="156" pathLength={1} strokeDasharray="1 1" strokeDashoffset="1">
+        <svg viewBox={KOTAK_LOGO}>
+          <path d={LOGO} fill="none" stroke="#1d4536" strokeWidth={TEBAL_LOGO} />
+          <path d={LOGO} fill="none" stroke="#ff6a48" strokeWidth={TEBAL_LOGO} pathLength={1} strokeDasharray="1 1" strokeDashoffset="1">
             <animate attributeName="stroke-dashoffset" values="1;0" {...GERAK} />
           </path>
           <g className="tirai-sushi">
-            <animateMotion path={JALUR} keyPoints="0;1" {...GERAK} />
+            <animateMotion path={LOGO} keyPoints="0;1" {...GERAK} />
             <circle r="128" fill="#fff" /><circle r="106" fill="#f2f0e6" />
             <g transform="rotate(-18)">
               <rect x="-70" y="-8" width="140" height="56" rx="28" fill="#fff" stroke="#10281f" strokeWidth="9" />

@@ -4,7 +4,7 @@ Dibaca sebagai: company profile software house untuk pemilik usaha dan instansi 
 
 | Keputusan | Alasan |
 |---|---|
-| Motif angka 8 tidur | "oo" di nama brand disatukan menjadi 8 tidur. Di halaman awal bentuk ini menjadi rel sushi yang membawa proyek |
+| Motif angka 8 tidur | "oo" di nama brand disatukan menjadi 8 tidur, lingkaran pertama lebih besar supaya terbaca "Oo". Di halaman awal bentuk yang sama, dengan lingkaran simetris, menjadi rel sushi yang membawa proyek |
 | Warna nasi `#F2F0E6`, nori `#10281F` | Diambil dari bahan sushi, sejalan dengan asal kata omakase |
 | Aksen salmon `#FF6A48` | Warna penuh di layar awal dan kontak, yaitu dua tempat pengunjung diajak bercerita |
 | Font Gabarito dan Albert Sans | Huruf "o" Gabarito nyaris lingkaran, cocok dengan motif; Albert Sans tenang untuk teks panjang |
@@ -22,4 +22,4 @@ Dibaca sebagai: company profile software house untuk pemilik usaha dan instansi 
 | Proyek digeser ke samping di HP | Lima panel penuh membuat halaman HP terlalu panjang. Kartu berikutnya mengintip supaya terlihat bisa digeser |
 | Logo klien abu-abu di atas footer | Permintaan pemilik: bukti kerja sama tampil tenang, dibatasi gelombang yang sama dengan pita cara kerja, tanpa ilustrasi dan animasi. Hanya logo asli, tidak ada logo karangan |
 
-Kontak dan lokasi ada di `lib/situs.ts`. Logo ada di `komponen/Logo.tsx`, bentuk 8 tidur di `lib/delapan.ts`, ikon tab di `app/icon.svg`.
+Kontak dan lokasi ada di `lib/situs.ts`. Logo ada di `komponen/Logo.tsx`, bentuk logo dan rel di `lib/delapan.ts`, ikon tab di `app/icon.svg`.
