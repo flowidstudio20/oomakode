@@ -36,6 +36,12 @@ function asalSama(req: Request) {
   try { return !!asal && new URL(asal).host === req.headers.get('host'); } catch { return false; }
 }
 
+function alamatIp(req: Request) {
+  // Di Vercel hanya x-forwarded-for yang ditulis ulang oleh server. Header Cloudflare di sana bisa dipalsukan pengunjung.
+  const cloudflare = process.env.VERCEL ? null : req.headers.get('cf-connecting-ip');
+  return cloudflare ?? req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'tanpa-ip';
+}
+
 export async function POST(req: Request) {
   if (!asalSama(req)) return gagal('asal', 403);
   const teks = await req.text();
@@ -45,8 +51,7 @@ export async function POST(req: Request) {
   const kunci = process.env.OPENROUTER_API_KEY;
   if (!kunci) return gagal('belum-aktif', 503);
 
-  const ip = req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'tanpa-ip';
-  if (!bolehKirim(ip)) return gagal('batas', 429);
+  if (!bolehKirim(alamatIp(req))) return gagal('batas', 429);
 
   const batasWaktu = AbortSignal.any([req.signal, AbortSignal.timeout(50_000)]);
   let status = 502;

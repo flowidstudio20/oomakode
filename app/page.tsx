@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { AdeganCerita } from '@/komponen/adegan';
+import { DataTerstruktur } from '@/komponen/DataTerstruktur';
 import { Chat } from '@/komponen/Chat';
 import { Formulir } from '@/komponen/Formulir';
 import { IkonMenu } from '@/komponen/IkonMenu';
@@ -25,7 +26,7 @@ export default function Beranda() {
           <Rel />
           <h1>Serahkan pada ahlinya.</h1>
           <div className="pembuka-bawah">
-            <p>Ceritakan masalah di usaha atau instansi Anda. Oomakode merancang dan membangun website, sistem, atau aplikasinya sampai siap dipakai.</p>
+            <p>Ceritakan masalah di usaha atau instansi Anda. Oomakode, software house di Batam, merancang dan membangun website, sistem, atau aplikasinya sampai siap dipakai.</p>
             <div className="ajakan">
               <a className="tautan" href={chat} target="_blank" rel="noopener">Chat WhatsApp<span className="sr"> (tab baru)</span></a>
               <a className="tombol" href="#kontak">Ceritakan kebutuhan Anda</a>
@@ -133,6 +134,7 @@ export default function Beranda() {
         </ul>
       </footer>
       <Chat />
+      <DataTerstruktur />
     </>
   );
 }

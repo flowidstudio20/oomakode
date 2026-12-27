@@ -6,14 +6,18 @@ import './globals.css';
 const judul = Gabarito({ subsets: ['latin'], variable: '--font-judul' });
 const teks = Albert_Sans({ subsets: ['latin'], variable: '--font-teks' });
 
+const judulHalaman = 'Software House Batam: Website, Sistem, Aplikasi | Oomakode';
 const deskripsi = 'Software house di Batam untuk website, sistem custom, aplikasi mobile, dan fitur AI. Ceritakan kebutuhannya, Oomakode yang membangun.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(situs.url),
-  title: 'Oomakode | Serahkan pada ahlinya',
+  title: judulHalaman,
   description: deskripsi,
   alternates: { canonical: '/' },
   openGraph: { title: 'Oomakode | Serahkan pada ahlinya', description: deskripsi, url: '/', siteName: situs.nama, locale: 'id_ID', type: 'website' },
+  twitter: { card: 'summary_large_image' },
+  // Kode dari Google Search Console, metode tag HTML. Tag tidak muncul selama variabelnya kosong.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
 export const viewport: Viewport = { themeColor: '#FF6A48' };
